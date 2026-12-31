@@ -23,13 +23,13 @@ a{color:var(--a)}
 .tested{font-size:12px;color:var(--ok)}
 </style></head><body><main>
 <h1>ai tool audit</h1>
-<p class="sub">five checks you can run yourself to see what an AI desktop app or coding agent can reach and send. no accusations, no named products. just how to look.</p>
+<p class="sub">four checks and one safety limit you can run yourself to see what an AI desktop app or coding agent can reach and send. no accusations, no named products. just how to look.</p>
 <div class="why"><b>why this exists:</b> a post this week (<a href="https://news.ycombinator.com/item?id=51133672" target="_blank" rel="noopener">HN, 400+ points</a>) claimed a popular AI desktop app sends local code even with privacy toggles off. that claim comes from one source, nobody there had independently confirmed it, and i found no response from the vendor. i am not repeating it as fact. the useful part is the question under it: <b>how would you know?</b> these checks answer that for any app. macOS commands, tested on macOS in a terminal.</div>
 
 <section class="step"><h2><span>1</span>what is it connected to right now?</h2>
 <p class="q">find the app's live network connections.</p>
-<pre><button class="c">copy</button>lsof -i -nP -a -c ChatGPT</pre>
-<p class="p">swap <code>ChatGPT</code> for any process name (start of the name works). <b class="y">shows:</b> which remote IPs and ports the app holds open at this moment. <b class="n">does not show:</b> what is inside the traffic, or connections it opens later.</p>
+<pre><button class="c">copy</button>lsof -i -nP -a -c YourApp</pre>
+<p class="p">swap <code>YourApp</code> for the app's process name (start of the name works). <b class="y">shows:</b> which remote IPs and ports the app holds open at this moment. <b class="n">does not show:</b> what is inside the traffic, or connections it opens later.</p>
 <p class="tested">tested: lsof -i -nP -a -c Python</p></section>
 
 <section class="step"><h2><span>2</span>how much is it sending?</h2>
